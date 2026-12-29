@@ -1,0 +1,30 @@
+name: Days
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Days:
+    type: application
+    platform: iOS
+    sources: [App.swift, Expiry.swift]
+    info:
+      path: App-Info.plist
+      properties:
+        CFBundleDisplayName: Дни
+        UILaunchScreen: {}
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.days
+    dependencies:
+      - target: DaysWidget
+  DaysWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget.swift, Expiry.swift]
+    info:
+      path: Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Дни
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.days.widget
